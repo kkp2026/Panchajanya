@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex, nofollow, noarchive" />
+    <meta name="csrf" content="demo" />
+    <meta name="theme-color" content="#0A6670" />
+    <title>Dashboard | Panchajanya School</title>
+    <link rel="icon" href="assets/favicon-48.png" type="image/png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Marcellus&family=Montserrat:wght@900&family=Mulish:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/admin.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-in">
+        <span class="logo logo--sm"><img src="assets/logo-360.webp" width="360" height="360" alt="" /></span>
+        <div class="who">
+          <strong>Panchajanya School</strong>
+          <span class="muted" id="whoami"></span>
+        </div>
+        <a class="btn btn--ghost btn--sm" href="../" target="_blank" rel="noopener">View website</a>
+        <button class="btn btn--ghost btn--sm" id="logoutBtn" type="button">Sign out</button>
+      </div>
+      <nav class="tabs" id="tabs" aria-label="Sections" role="tablist">
+        <button role="tab" data-tab="enquiries" aria-selected="true">Enquiries</button>
+        <button role="tab" data-tab="banners" aria-selected="false">Banner</button>
+        <button role="tab" data-tab="gallery" aria-selected="false">Gallery</button>
+        <button role="tab" data-tab="testimonials" aria-selected="false">Testimonials</button>
+        <button role="tab" data-tab="team" aria-selected="false" data-admin hidden>Team</button>
+        <button role="tab" data-tab="account" aria-selected="false">Account</button>
+      </nav>
+    </header>
+
+    <main class="page" id="page">
+      <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+      <!-- Forced password change (shown instead of everything else on first sign-in) -->
+      <section id="view-force" hidden>
+        <div class="panel panel--narrow">
+          <h2>Set a new password</h2>
+          <p class="muted">For your security, choose your own password before continuing.</p>
+          <form class="stack" data-pwform novalidate>
+            <div class="field"><label>Current password</label><input name="current" type="password" autocomplete="current-password" required /></div>
+            <div class="field"><label>New password</label><input name="new" type="password" autocomplete="new-password" required /><span class="hint">12+ characters with upper and lower case, a number and a symbol.</span></div>
+            <div class="field"><label>Repeat new password</label><input name="again" type="password" autocomplete="new-password" required /></div>
+            <p class="error" role="alert" hidden></p>
+            <button class="btn btn--primary" type="submit">Save password</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- Enquiries -->
+      <section id="view-enquiries" hidden>
+        <div class="toolbar">
+          <div class="statuses" id="statusChips"></div>
+          <div class="filters">
+            <input type="search" id="q" placeholder="Search name, email, phone, ref or referred by" aria-label="Search" maxlength="80" />
+            <select id="clsFilter" aria-label="Class">
+              <option value="">All classes</option>
+              <option>Nursery</option><option>LKG</option><option>UKG</option>
+              <option>Class 1</option><option>Class 2</option><option>Class 3</option><option>Class 4</option><option>Class 5</option>
+              <option>Class 6</option><option>Class 7</option><option>Class 8</option><option>Class 9</option><option>Class 10</option>
+            </select>
+            <button class="btn btn--ghost btn--sm" id="csvBtn" type="button">Export CSV</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="grid enq-table" id="enqTable">
+            <thead>
+              <tr><th>Ref</th><th>Received</th><th>Child</th><th>Parent</th><th>Class</th><th>Visit</th><th>Status</th></tr>
+            </thead>
+            <tbody id="enqBody"></tbody>
+          </table>
+        </div>
+        <p class="muted center" id="enqEmpty" hidden>No enquiries match.</p>
+        <div class="pager" id="pager"></div>
+      </section>
+
+      <!-- Banner and Gallery share one manager; data-section decides which collection it edits -->
+      <section id="view-banners" hidden data-section="banner">
+        <div class="panel">
+          <h2>Scrolling banner</h2>
+          <p class="muted section-note">Photos here scroll at the top of the home page, in this order, in every theme. Each one is shown whole, never cropped, so posters, flyers and wide banners all work. Until you add the first one, the website shows the built-in banners.</p>
+          <form class="upload" data-upload novalidate>
+            <div class="field">
+              <label>Photos</label>
+              <input name="files" type="file" accept="image/jpeg,image/png,image/webp,image/gif" multiple />
+              <span class="hint">JPG, PNG, WebP or GIF, up to 12 MB each. Wide banners about 2400 px across look sharpest.</span>
+            </div>
+            <div class="field"><label>Description (optional)</label><input name="title" type="text" maxlength="120" /><span class="hint">Read aloud to visitors using screen readers, for example "Admissions open 2026–27".</span></div>
+            <button class="btn btn--primary" type="submit">Upload</button>
+          </form>
+          <p class="muted" data-upstatus aria-live="polite"></p>
+        </div>
+        <div class="gal-grid gal-grid--banner" data-grid></div>
+        <p class="muted center" data-empty hidden>No banner photos yet. The website is showing its built-in banners.</p>
+      </section>
+
+      <section id="view-gallery" hidden data-section="gallery">
+        <!-- All albums -->
+        <div id="albumsList">
+          <div class="panel">
+            <h2>Gallery albums</h2>
+            <p class="muted section-note">Each album is one event, for example "Janmashtami 2026". The website shows the newest albums first; visitors open an album to see all its photos and videos. Until you add the first album, the website shows sample stock photos.</p>
+            <form class="upload" id="albumForm" novalidate>
+              <div class="field"><label for="alTitle">Album name</label><input id="alTitle" type="text" maxlength="120" placeholder="Janmashtami 2026" /></div>
+              <div class="field"><label for="alDate">Event date</label><input id="alDate" type="date" /><span class="hint">Albums are sorted by this date, newest first.</span></div>
+              <div class="field"><label for="alDesc">Short description (optional)</label><input id="alDesc" type="text" maxlength="500" placeholder="Our little Krishnas and Radhas celebrated…" /></div>
+              <button class="btn btn--primary" type="submit">Create album</button>
+            </form>
+            <p class="error" id="albumError" role="alert" hidden></p>
+          </div>
+          <div class="gal-grid" id="albumGrid"></div>
+          <p class="muted center" id="albumEmpty" hidden>No albums yet. Create your first album above, then add its photos.</p>
+        </div>
+
+        <!-- One album -->
+        <div id="albumDetail" hidden>
+          <div class="album-head">
+            <button class="btn btn--ghost btn--sm" id="albumBack" type="button">← All albums</button>
+            <div class="album-title">
+              <h2 id="adTitle"></h2>
+              <span class="muted" id="adMeta"></span>
+            </div>
+            <div class="row">
+              <button class="btn btn--ghost btn--sm" id="albumEdit" type="button">Edit album</button>
+              <button class="btn btn--danger btn--sm" id="albumDelete" type="button">Delete album</button>
+            </div>
+          </div>
+          <div class="panel">
+            <h3>Add photos or videos</h3>
+            <form class="upload" data-upload novalidate>
+              <div class="field">
+                <label>Files</label>
+                <input name="files" type="file" accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm" multiple />
+                <span class="hint">Select many at once. Photos up to 12 MB (JPG, PNG, WebP, GIF). Videos up to 80 MB (MP4 or WebM).</span>
+              </div>
+              <div class="field"><label>Caption (optional)</label><input name="title" type="text" maxlength="120" /><span class="hint">Shown when a photo is opened full size. Applies to every file in this upload.</span></div>
+              <button class="btn btn--primary" type="submit">Upload</button>
+            </form>
+            <p class="muted" data-upstatus aria-live="polite"></p>
+          </div>
+          <div class="gal-grid" data-grid></div>
+          <p class="muted center" data-empty hidden>This album is empty. Add its photos above.</p>
+        </div>
+      </section>
+
+      <!-- Testimonials -->
+      <section id="view-testimonials" hidden>
+        <div class="panel">
+          <h2>Parent testimonials</h2>
+          <p class="muted section-note">Shown on the home page under "What parents say", in this order. Only publish words a parent has actually written or said, with their permission. Untick "Show on website" to save one as a draft. The section is hidden while nothing is shown.</p>
+          <form class="stack" id="tmForm" novalidate>
+            <div class="upload">
+              <div class="field"><label for="tmName">Parent's name</label><input id="tmName" type="text" maxlength="80" placeholder="Lakshmi R." /><span class="hint">First name and initial is enough.</span></div>
+              <div class="field"><label for="tmAbout">Parent of (optional)</label><input id="tmAbout" type="text" maxlength="120" placeholder="Mother of Aarav, Class 2" /></div>
+            </div>
+            <div class="field"><label for="tmBody">Their words</label><textarea id="tmBody" rows="5" maxlength="700"></textarea><span class="hint" id="tmCount">Up to 700 characters.</span></div>
+            <label class="check"><input id="tmVisible" type="checkbox" checked /> Show on website</label>
+            <p class="error" id="tmError" role="alert" hidden></p>
+            <div><button class="btn btn--primary" type="submit">Add testimonial</button></div>
+          </form>
+        </div>
+        <div class="tm-list" id="tmList"></div>
+        <p class="muted center" id="tmEmpty" hidden>No testimonials yet. The section stays hidden on the website until you add one.</p>
+      </section>
+
+      <!-- Team -->
+      <section id="view-team" hidden>
+        <div class="panel">
+          <h2>Add a team member</h2>
+          <form id="userForm" class="upload" novalidate>
+            <div class="field"><label for="nuName">Username</label><input id="nuName" type="text" maxlength="50" autocomplete="off" autocapitalize="none" /></div>
+            <div class="field"><label for="nuDisp">Display name</label><input id="nuDisp" type="text" maxlength="100" autocomplete="off" /></div>
+            <div class="field"><label for="nuRole">Role</label><select id="nuRole"><option value="staff">Staff</option><option value="admin">Administrator</option></select></div>
+            <div class="field"><label for="nuPass">Temporary password</label><input id="nuPass" type="text" autocomplete="off" spellcheck="false" /><span class="hint">They must change it at first sign-in.</span></div>
+            <p class="error" id="userError" role="alert" hidden></p>
+            <button class="btn btn--primary" type="submit">Create user</button>
+          </form>
+        </div>
+        <div class="table-wrap">
+          <table class="grid">
+            <thead><tr><th>Username</th><th>Name</th><th>Role</th><th>Status</th><th>Last sign-in</th><th></th></tr></thead>
+            <tbody id="userBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Account -->
+      <section id="view-account" hidden>
+        <div class="panel panel--narrow">
+          <h2>Change password</h2>
+          <form class="stack" data-pwform novalidate>
+            <div class="field"><label>Current password</label><input name="current" type="password" autocomplete="current-password" required /></div>
+            <div class="field"><label>New password</label><input name="new" type="password" autocomplete="new-password" required /><span class="hint">12+ characters with upper and lower case, a number and a symbol.</span></div>
+            <div class="field"><label>Repeat new password</label><input name="again" type="password" autocomplete="new-password" required /></div>
+            <p class="error" role="alert" hidden></p>
+            <button class="btn btn--primary" type="submit">Save password</button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <!-- Enquiry details -->
+    <dialog class="modal" id="enqDialog" aria-labelledby="enqTitle">
+      <form method="dialog" class="modal-in" id="enqDetail"></form>
+    </dialog>
+    <!-- Simple confirm -->
+    <dialog class="modal modal--sm" id="confirmDialog" aria-labelledby="confirmText">
+      <form method="dialog" class="modal-in">
+        <p id="confirmText"></p>
+        <div class="row end">
+          <button class="btn btn--ghost btn--sm" value="cancel">Cancel</button>
+          <button class="btn btn--primary btn--sm" value="ok" id="confirmOk">Confirm</button>
+        </div>
+      </form>
+    </dialog>
+    <!-- Banner / gallery item editor -->
+    <dialog class="modal modal--sm" id="editDialog" aria-labelledby="editHead">
+      <form method="dialog" class="modal-in stack" id="editForm">
+        <h3 id="editHead">Edit details</h3>
+        <div class="field"><label for="edTitle" id="edTitleLabel">Caption</label><input id="edTitle" type="text" maxlength="120" /></div>
+        <div class="row end">
+          <button class="btn btn--ghost btn--sm" value="cancel">Cancel</button>
+          <button class="btn btn--primary btn--sm" value="ok">Save</button>
+        </div>
+      </form>
+    </dialog>
+    <!-- Album editor -->
+    <dialog class="modal modal--sm" id="albumDialog" aria-labelledby="albumHead">
+      <form method="dialog" class="modal-in stack" id="albumEditForm">
+        <h3 id="albumHead">Edit album</h3>
+        <div class="field"><label for="aeTitle">Album name</label><input id="aeTitle" type="text" maxlength="120" /></div>
+        <div class="field"><label for="aeDate">Event date</label><input id="aeDate" type="date" /></div>
+        <div class="field"><label for="aeDesc">Short description</label><input id="aeDesc" type="text" maxlength="500" /></div>
+        <p class="error" id="aeError" role="alert" hidden></p>
+        <div class="row end">
+          <button class="btn btn--ghost btn--sm" value="cancel">Cancel</button>
+          <button class="btn btn--primary btn--sm" value="ok">Save</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog class="modal modal--sm" id="tmDialog" aria-labelledby="tmHead">
+      <form method="dialog" class="modal-in stack" id="tmEditForm">
+        <h3 id="tmHead">Edit testimonial</h3>
+        <div class="field"><label for="teName">Parent's name</label><input id="teName" type="text" maxlength="80" /></div>
+        <div class="field"><label for="teAbout">Parent of (optional)</label><input id="teAbout" type="text" maxlength="120" /></div>
+        <div class="field"><label for="teBody">Their words</label><textarea id="teBody" rows="7" maxlength="700"></textarea></div>
+        <p class="error" id="teError" role="alert" hidden></p>
+        <div class="row end">
+          <button class="btn btn--ghost btn--sm" value="cancel">Cancel</button>
+          <button class="btn btn--primary btn--sm" value="ok">Save</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="assets/demo.js"></script>
+    <script src="assets/admin.js" defer></script>
+  </body>
+</html>

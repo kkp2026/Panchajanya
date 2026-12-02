@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Panchajanya School | Nadergul, Hyderabad</title>
+<meta name="description" content="Panchajanya School, Nadergul, Hyderabad. Recognised by the Govt. of Telangana. A modern curriculum with Vedic values. Admissions open 2026–27.">
+<meta name="theme-color" content="#0A6670">
+<link rel="icon" href="assets/images/favicon-48.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=DM+Serif+Display:ital@0;1&family=Karla:wght@400;500;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Manrope:wght@400;500;600;700;800&family=Marcellus&family=Montserrat:wght@800;900&family=Mulish:wght@400;600;700;800&family=Nunito+Sans:wght@400;600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<div class="switcher" role="region" aria-label="Theme switcher">
+  <div class="in">
+    <span class="lbl">Choose a theme</span>
+    <div class="opts" id="opts"></div>
+  </div>
+</div>
+
+<main id="site"></main>
+
+<div class="enq" id="enq" role="dialog" aria-modal="true" aria-labelledby="enqTitle">
+  <div class="panel" id="enqPanel">
+    <div class="ph-head">
+      <div><h2 id="enqTitle">Admission enquiry</h2><p>Academic year 2026–27 · Or call +91 88588 78829 / +91 88588 98849 · admin@panchajanyaschool.in</p></div>
+      <button class="x" type="button" data-close aria-label="Close enquiry form">×</button>
+    </div>
+    <form id="enqForm" novalidate>
+      <label><span>Parent / guardian name <i>*</i></span><input name="parent" autocomplete="name" maxlength="100" required></label>
+      <label><span>Mobile number <i>*</i></span><input name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="10-digit mobile" maxlength="16" required></label>
+      <label><span>Email <i>*</i></span><input name="email" type="email" autocomplete="email" maxlength="190" placeholder="For your confirmation e-mail" required></label>
+      <label><span>Child's name <i>*</i></span><input name="child" maxlength="100" required></label>
+      <label><span>Class seeking admission <i>*</i></span>
+        <select name="cls" required><option value="">Select a class</option><option>Nursery</option><option>LKG</option><option>UKG</option><option>Class 1</option><option>Class 2</option><option>Class 3</option><option>Class 4</option><option>Class 5</option><option>Class 6</option><option>Class 7</option><option>Class 8</option><option>Class 9</option><option>Class 10</option></select>
+      </label>
+      <label>Preferred campus visit date<input name="visit" type="date"></label>
+      <label>How did you hear about us?
+        <select name="src"><option value="">Select</option><option>Referred by school staff</option><option>Friends or family</option><option>Instagram / Facebook</option><option>YouTube</option><option>Banner or flyer</option><option>Google search / Maps</option><option>Other</option></select>
+      </label>
+      <label>Referred by (staff member's name)<input name="ref" maxlength="100" autocomplete="off" placeholder="If a staff member referred you"></label>
+      <label class="full">Message or questions<textarea name="msg" maxlength="2000" placeholder="Transport, fees, timings, anything else you would like to know"></textarea></label>
+      <div class="hp" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
+      <label class="full chk"><input type="checkbox" name="consent" required><span>I agree that Panchajanya School may contact me by phone, SMS, WhatsApp or email about this admission enquiry. <i>*</i></span></label>
+      <div class="err full" id="enqErr" role="alert"></div>
+      <button class="send" type="submit">Send enquiry</button>
+      <span class="note2">Fields marked * are required.</span>
+    </form>
+    <div class="done" id="enqDone" hidden>
+      <div class="tick"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+      <h3>Thank you!</h3>
+      <p id="enqMsg"></p>
+      <p class="small">Can't see the e-mail? Please check your Spam or Promotions folder.</p>
+      <button class="send" type="button" data-close>Close</button>
+    </div>
+  </div>
+</div>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Gallery" hidden>
+  <button class="lb-btn lb-close" type="button" data-lb-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <button class="lb-btn lb-prev" type="button" data-lb-prev aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+  <button class="lb-btn lb-next" type="button" data-lb-next aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+  <div class="lb-stage"></div>
+  <div class="lb-info"><div class="lb-title"></div><div class="lb-cap"></div><div class="lb-count"></div></div>
+</div>
+
+<script type="application/json" id="pjs-data">{}</script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>
