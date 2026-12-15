@@ -715,3 +715,24 @@ a[href^="tel:"]{color:inherit}
 .t3 .campus .ph.whole{border-radius:4px}
 .t2 .about .pics .campus .ph:nth-child(2){margin-top:0}
 @media (min-width:1001px){.t5 header .rl{display:block;max-width:300px}}
+.vplaylist{max-width:960px;margin-inline:auto}
+
+/* ---------- Message from the Principal ---------- */
+.prmsg{padding:84px 0;background:#fff}
+.prgrid{display:grid;grid-template-columns:minmax(220px,340px) 1fr;gap:56px;align-items:start}
+.prphoto{margin:0;position:sticky;top:110px}
+.prphoto img{display:block;width:100%;height:auto;border-radius:var(--r);border:1px solid rgba(0,0,0,.08)}
+.prtext h2,.prtext h1{font-family:var(--hf);font-weight:var(--hw);font-size:38px;line-height:1.15;margin:10px 0 18px}
+.prtext p{font-size:17.5px;line-height:1.75;color:#1F2937;margin:0 0 16px;max-width:68ch}
+.prmore{display:inline-flex;align-items:center;gap:6px;margin-top:6px;font-weight:800;color:var(--ac);text-decoration:none;border-bottom:2px solid currentColor;padding-bottom:2px}
+.prmore:hover{color:var(--ac2)}
+.prsign{display:flex;flex-direction:column;gap:2px;margin-top:4px !important;font-size:16px !important}
+.prsign b{font-size:18px;color:var(--ac2)}
+.prsign span:first-of-type{font-weight:700}
+.prregards{font-style:italic;margin-bottom:6px !important}
+.prpage{padding:36px 0 90px}
+.prback{display:inline-block;margin-bottom:26px;font-weight:700;color:var(--ac);text-decoration:none}
+.prfull .prtext h1{font-size:44px}
+.t3 .prmsg,.t5 .prmsg{background:var(--tint)}
+@media (max-width:860px){.prgrid{grid-template-columns:1fr;gap:28px}.prphoto{position:static;max-width:300px}.prtext h2,.prtext h1,.prfull .prtext h1{font-size:30px}.prmsg{padding:60px 0}}
+.prtext .kick{font-size:13px;letter-spacing:.22em;text-transform:uppercase;font-weight:800;color:var(--ac)}
