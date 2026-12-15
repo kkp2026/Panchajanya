@@ -86,7 +86,7 @@ const fmtDate = (value) => {
 
 /* ---------- views ---------- */
 function showView(name) {
-  ['force', 'enquiries', 'banners', 'gallery', 'testimonials', 'team', 'account'].forEach((v) => ($(`view-${v}`).hidden = v !== name));
+  ['force', 'enquiries', 'banners', 'gallery', 'testimonials', 'principal', 'team', 'account'].forEach((v) => ($(`view-${v}`).hidden = v !== name));
   document.querySelectorAll('#tabs button').forEach((b) => {
     b.hidden = name === 'force' || (b.hasAttribute('data-admin') && me && me.role !== 'admin');
     b.setAttribute('aria-selected', String(b.dataset.tab === name));
@@ -99,6 +99,7 @@ function showView(name) {
     loadAlbums();
   }
   if (name === 'testimonials') loadTestimonials();
+  if (name === 'principal') loadPrincipal();
   if (name === 'team') loadUsers();
 }
 
@@ -625,6 +626,64 @@ $('tmEditForm').addEventListener('submit', async (event) => {
   } catch (error) {
     $('teError').textContent = error.message;
     $('teError').hidden = false;
+  }
+});
+
+/* ---------- principal's message ---------- */
+const prPhotoUrl = (file) => '../assets/images/principal.jpg';
+let prResetPhoto = false;
+function fillPrincipal(p) {
+  $('prName').value = p.name || '';
+  $('prQual').value = p.qualification || '';
+  $('prHeading').value = p.heading || '';
+  $('prBody').value = p.body || '';
+  $('prImg').src = prPhotoUrl(p.photo);
+  $('prReset').hidden = !p.photo;
+  $('prFile').value = '';
+  prResetPhoto = false;
+  $('prUpdated').textContent = p.updated_at ? `Last saved ${p.updated_at.slice(0, 16)} by ${p.updated_by}` : 'Showing the message supplied by the school (not yet edited here).';
+}
+async function loadPrincipal() {
+  $('prError').hidden = true;
+  try {
+    fillPrincipal((await api('api/principal.php')).item);
+  } catch (error) {
+    toast(error.message, true);
+  }
+}
+$('prFile').addEventListener('change', () => {
+  const f = $('prFile').files[0];
+  if (f) {
+    $('prImg').src = URL.createObjectURL(f);
+    prResetPhoto = false;
+  }
+});
+$('prReset').addEventListener('click', () => {
+  prResetPhoto = true;
+  $('prFile').value = '';
+  $('prImg').src = prPhotoUrl('');
+  toast('Press "Save message" to switch back to the original photo.');
+});
+$('prForm').addEventListener('submit', async (event) => {
+  event.preventDefault();
+  const errorBox = $('prError');
+  errorBox.hidden = true;
+  const form = new FormData();
+  form.append('name', $('prName').value);
+  form.append('qualification', $('prQual').value);
+  form.append('heading', $('prHeading').value);
+  form.append('body', $('prBody').value);
+  if ($('prFile').files[0]) form.append('photo', $('prFile').files[0]);
+  else if (prResetPhoto) form.append('remove_photo', '1');
+  $('prSave').disabled = true;
+  try {
+    fillPrincipal((await api('api/principal.php', { method: 'POST', form })).item);
+    toast('Saved. The home page now shows this message.');
+  } catch (error) {
+    errorBox.textContent = error.message;
+    errorBox.hidden = false;
+  } finally {
+    $('prSave').disabled = false;
   }
 });
 

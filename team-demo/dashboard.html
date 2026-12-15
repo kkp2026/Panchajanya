@@ -32,6 +32,7 @@
         <button role="tab" data-tab="banners" aria-selected="false">Banner</button>
         <button role="tab" data-tab="gallery" aria-selected="false">Gallery</button>
         <button role="tab" data-tab="testimonials" aria-selected="false">Testimonials</button>
+        <button role="tab" data-tab="principal" aria-selected="false">Principal</button>
         <button role="tab" data-tab="team" aria-selected="false" data-admin hidden>Team</button>
         <button role="tab" data-tab="account" aria-selected="false">Account</button>
       </nav>
@@ -169,6 +170,35 @@
         </div>
         <div class="tm-list" id="tmList"></div>
         <p class="muted center" id="tmEmpty" hidden>No testimonials yet. The section stays hidden on the website until you add one.</p>
+      </section>
+
+      <!-- Principal's message -->
+      <section id="view-principal" hidden>
+        <div class="panel">
+          <h2>Message from the Principal</h2>
+          <p class="muted section-note">Shown on the home page after About Us, with a link to the full message. Leave a blank line between paragraphs.</p>
+          <form class="pr-grid" id="prForm" novalidate>
+            <div class="pr-photo">
+              <img id="prImg" alt="Principal's photo" />
+              <div class="field">
+                <label for="prFile">New photo (optional)</label>
+                <input id="prFile" type="file" accept="image/jpeg,image/png,image/webp" />
+                <span class="hint">A portrait photo works best. It is shown whole, never cropped.</span>
+              </div>
+              <button class="btn btn--ghost btn--sm" type="button" id="prReset" hidden>Use the original photo</button>
+            </div>
+            <div class="stack">
+              <div class="upload">
+                <div class="field"><label for="prName">Principal's name (optional)</label><input id="prName" type="text" maxlength="100" /></div>
+                <div class="field"><label for="prQual">Qualification (optional)</label><input id="prQual" type="text" maxlength="150" placeholder="M.A., B.Ed." /></div>
+              </div>
+              <div class="field"><label for="prHeading">Heading</label><input id="prHeading" type="text" maxlength="150" /></div>
+              <div class="field"><label for="prBody">Message</label><textarea id="prBody" rows="16" maxlength="6000"></textarea></div>
+              <p class="error" id="prError" role="alert" hidden></p>
+              <div class="row"><button class="btn btn--primary" type="submit" id="prSave">Save message</button><span class="muted" id="prUpdated"></span></div>
+            </div>
+          </form>
+        </div>
       </section>
 
       <!-- Team -->
