@@ -11,9 +11,12 @@ const SERVER = (() => {
     const el = document.getElementById('pjs-data');
     const d = el ? JSON.parse(el.textContent) : {};
     const list = (k) => (Array.isArray(d[k]) ? d[k] : []);
-    return { banners: list('banners'), albums: list('albums'), videos: list('videos'), testimonials: list('testimonials') };
+    // ytPlaylist: used only by the static GitHub preview, which cannot read the channel feed.
+    const yt = typeof d.ytPlaylist === 'string' && /^[A-Za-z0-9_-]{10,40}$/.test(d.ytPlaylist) ? d.ytPlaylist : '';
+    const pr = d.principal && typeof d.principal === 'object' && d.principal.body ? d.principal : null;
+    return { banners: list('banners'), albums: list('albums'), videos: list('videos'), testimonials: list('testimonials'), ytPlaylist: yt, principal: pr };
   } catch (e) {
-    return { banners: [], albums: [], videos: [], testimonials: [] };
+    return { banners: [], albums: [], videos: [], testimonials: [], ytPlaylist: '', principal: null };
   }
 })();
 const ASSETS = {
@@ -271,6 +274,16 @@ const VIDEOS = SERVER.videos.filter((v) => /^[A-Za-z0-9_-]{11}$/.test(v.id)).sli
 const YT_CHANNEL = 'https://www.youtube.com/@panchajanyatheschool';
 const ytThumb = (id, big) => `https://i.ytimg.com/vi/${id}/${big ? 'hqdefault' : 'mqdefault'}.jpg`;
 function videosSection(){
+  if (!VIDEOS.length && SERVER.ytPlaylist) {
+    // Static preview: YouTube's own playlist player with the channel's latest uploads.
+    return `<section class="videos" id="videos"><div class="wrap">
+    <div class="vhead">
+      <div><span class="kick">Videos</span><h2>Watch life at ${NAME}</h2></div>
+      <a class="fbtn alt" href="${YT_CHANNEL}" target="_blank" rel="noopener">${ICON.youtube}Visit our YouTube channel</a>
+    </div>
+    <div class="vplayer vplaylist"><iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=${SERVER.ytPlaylist}&rel=0" title="Latest videos from ${NAME}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+  </div></section>`;
+  }
   if (!VIDEOS.length) return '';
   const [first, ...rest] = VIDEOS;
   return `<section class="videos" id="videos"><div class="wrap">
@@ -288,6 +301,46 @@ function videosSection(){
       <ul class="vlist">${VIDEOS.map((v, i) => `<li><button type="button" class="vitem" data-vid="${v.id}" aria-pressed="${i === 0}"><span class="vthumb"><img src="${ytThumb(v.id)}" alt="" loading="lazy" data-fb>${playBadge}</span><span class="vtext"><span class="vt">${v.title}</span>${v.date ? `<span class="vd">${v.date}</span>` : ''}</span></button></li>`).join('')}</ul>
     </div>
   </div></section>`;
+}
+/* ---------------- Message from the Principal (edited on the team site) ---------------- */
+const PRINCIPAL = SERVER.principal ? (() => {
+  const p = SERVER.principal;
+  const paras = String(p.body).split(/\n\s*\n/).map((x) => x.trim()).filter(Boolean).map((x) => esc(x).replace(/\n/g, '<br>'));
+  const photo = /^(https?:\/\/|uploads\/|assets\/)/.test(p.photo || '') ? esc(p.photo) : 'assets/images/principal.jpg';
+  return { name: esc(p.name || ''), qual: esc(p.qual || ''), heading: esc(p.heading || 'Message from the Principal'), paras, photo };
+})() : null;
+const prSign = (p) => `<p class="prsign">${p.name ? `<b>${p.name}</b>` : ''}<span>Principal${p.qual ? `, ${p.qual}` : ''}</span><span>${NAME}</span></p>`;
+const prPhoto = (p) => `<figure class="prphoto"><img src="${p.photo}" alt="${p.name || 'The Principal'} of ${NAME}" loading="lazy"></figure>`;
+function principalSection(){
+  const p = PRINCIPAL;
+  if (!p) return '';
+  const more = p.paras.length > 2;
+  return `<section class="prmsg" id="principal"><div class="wrap prgrid">
+    ${prPhoto(p)}
+    <div class="prtext">
+      <span class="kick">Message from the Principal</span>
+      <h2>${p.heading}</h2>
+      ${p.paras.slice(0, 2).map((x) => `<p>${x}</p>`).join('')}
+      ${more ? `<a class="prmore" href="#principal-message">Read the full message ${ICON.arrow || '→'}</a>` : prSign(p)}
+    </div>
+  </div></section>`;
+}
+function principalPage(){
+  const p = PRINCIPAL;
+  if (!p) return staffPage();
+  return `<main class="prpage">
+    <div class="wrap"><a class="prback" href="#principal">← Back to home</a></div>
+    <div class="wrap prgrid prfull">
+      ${prPhoto(p)}
+      <div class="prtext">
+        <span class="kick">Message from the Principal</span>
+        <h1>${p.heading}</h1>
+        ${p.paras.map((x) => `<p>${x}</p>`).join('')}
+        <p class="prregards">With regards,</p>
+        ${prSign(p)}
+      </div>
+    </div>
+  </main>`;
 }
 /* ---------------- Testimonials (added from the team site; hidden when there are none) ---------------- */
 const TESTIMONIALS = SERVER.testimonials.filter((t) => t && t.text && t.name)
@@ -312,7 +365,7 @@ function playVideo(id, autoplay){
   const v = VIDEOS.find((x) => x.id === id) || VIDEOS[0];
   box.dataset.id = v.id;
   box.innerHTML = autoplay
-    ? `<iframe src="https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&rel=0&modestbranding=1" title="${v.title}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`
+    ? `<iframe src="https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&rel=0&modestbranding=1" title="${v.title}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`
     : `<button class="vposter" type="button" aria-label="Play ${v.title}"><img src="${ytThumb(v.id, true)}" alt="" data-fb>${playBadge}</button>`;
   const t = document.querySelector('[data-vtitle]');
   if (t) t.innerHTML = v.title;
@@ -757,11 +810,13 @@ function setTheme(id){
   if (POSTERS) html = html.replace(/<!--HERO-->[\s\S]*?<!--\/HERO-->/, posterHero());
   // Home page order after the Gallery: Videos, Admissions, Find our campus
   html = html.replace('<section class="findus"', videosSection() + testimonialsSection() + posterSection() + '\n  <section class="findus"');
-  const pages = { staff: staffPage, album: () => albumPage(currentAlbum), albums: albumsPage };
+  // The Principal's message sits right after About Us
+  html = html.replace(/<section id="mission"/, principalSection() + '\n  <section id="mission"');
+  const pages = { staff: staffPage, album: () => albumPage(currentAlbum), albums: albumsPage, principal: principalPage };
   if (pages[view]) html = html.replace(/<!--MAIN-->[\s\S]*<!--\/MAIN-->/, pages[view]());
   document.getElementById('site').innerHTML = html;
   document.querySelectorAll('#opts button').forEach(b => b.setAttribute('aria-pressed', b.dataset.id === t.id));
-  document.title = `${NAME} | ${view === 'staff' ? 'Our Staff' : view === 'album' ? (ALBUMS[currentAlbum]?.title || 'Gallery').replace(/&amp;/g, '&') : view === 'albums' ? 'Gallery' : 'Nadergul, Hyderabad'}`;
+  document.title = `${NAME} | ${view === 'staff' ? 'Our Staff' : view === 'principal' ? 'Message from the Principal' : view === 'album' ? (ALBUMS[currentAlbum]?.title || 'Gallery').replace(/&amp;/g, '&') : view === 'albums' ? 'Gallery' : 'Nadergul, Hyderabad'}`;
   try { localStorage.setItem('pj-theme', t.id); } catch(e) {}
   document.getElementById('enqPanel').className = 'panel ' + t.fn.name;
   const hdr = document.querySelector('#site header');
@@ -790,6 +845,7 @@ document.addEventListener('click', (e) => {
   document.querySelector('#site header.open')?.classList.remove('open');
   if (h === '#enquire') { openEnq(); return; }
   if (h === '#staff' || h === '#albums') { view = h.slice(1); setTheme(current); window.scrollTo({ top: 0 }); return; }
+  if (h === '#principal-message') { view = 'principal'; setTheme(current); window.scrollTo({ top: 0 }); return; }
   const am = /^#album-(\d+)$/.exec(h);
   if (am) { showAlbum(+am[1]); return; }
   if (view !== 'home') { view = 'home'; setTheme(current); }
