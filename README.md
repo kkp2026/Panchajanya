@@ -4,5 +4,5 @@ Static preview of the Panchajanya School website (all five themes; use the theme
 
 - Open `index.html`, or view it on GitHub Pages.
 - **Team site demo:** open `team-demo/` (on GitHub Pages: `/Panchajanya/team-demo/`). Type any username and password. It shows sample enquiries, banners, albums, testimonials and staff accounts; nothing is saved.
-- This copy has no server, so the gallery shows sample albums, and videos and testimonials are not shown.
+- This copy has no server: the gallery shows sample albums, the testimonials are placeholders, and the videos come from a YouTube playlist of the channel's uploads.
 - The live site (with the team site, enquiry e-mails, albums and YouTube videos) runs from the PHP package on MilesWeb.
