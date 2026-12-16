@@ -1,6 +1,6 @@
 # Panchajanya School – website preview
 
-Static preview of the Panchajanya School website (all five themes; use the theme switcher at the top).
+Static preview of the Panchajanya School website (the chosen design: Theme 4 with elements of Themes 2 and 5).
 
 - Open `index.html`, or view it on GitHub Pages.
 - **Team site demo:** open `team-demo/` (on GitHub Pages: `/Panchajanya/team-demo/`). Type any username and password. It shows sample enquiries, banners, albums, testimonials and staff accounts; nothing is saved.

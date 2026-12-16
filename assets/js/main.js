@@ -144,12 +144,12 @@ const SOCIAL = [
   { name:'YouTube', url:'https://www.youtube.com/@panchajanyatheschool', icon:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4a2.5 2.5 0 0 0-1.8 1.8C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3z"/></svg>' }
 ];
 const STAFF = {
-  // Directors: the first is the main (Managing) Director, shown larger; the others follow in this order.
+  // Directors (all Honorary Directors): the first is shown in the top position, the other three below it.
   directors: [
-    { name:'[MANAGING DIRECTOR NAME]', qual:'[QUALIFICATION]', role:'Managing Director', photo:'' },
-    { name:'[DIRECTOR NAME]', qual:'[QUALIFICATION]', role:'Director', photo:'' },
-    { name:'[DIRECTOR NAME]', qual:'[QUALIFICATION]', role:'Director', photo:'' },
-    { name:'[DIRECTOR NAME]', qual:'[QUALIFICATION]', role:'Director', photo:'' }
+    { name:'[DIRECTOR NAME]', qual:'[QUALIFICATION]', role:'Honorary Director', photo:'' },
+    { name:'[DIRECTOR NAME]', qual:'[QUALIFICATION]', role:'Honorary Director', photo:'' },
+    { name:'[DIRECTOR NAME]', qual:'[QUALIFICATION]', role:'Honorary Director', photo:'' },
+    { name:'[DIRECTOR NAME]', qual:'[QUALIFICATION]', role:'Honorary Director', photo:'' }
   ],
   principal: { name:'[PRINCIPAL NAME]', qual:'[QUALIFICATION, e.g. M.A., M.Ed.]', role:'Principal', photo:'' },
   teachers: [
@@ -540,11 +540,12 @@ function t3(){
 </div>`;
 }
 
-/* ---------------- T4 Tulsi Garden ---------------- */
+/* ---------------- T4 Tulsi Garden (chosen design) ----------------
+   Theme 4's layout, with Theme 2's colourful pillar cards, Mission & Vision cards and admissions band,
+   and Theme 5's wording on academics. */
 function t4(){
   const leaf = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 19C5 10 11 4 20 4c0 9-6 15-15 15z"/><path d="M5 19L13 11"/></svg>';
-  const featIc = ['academic','vedic','krishna','whole'];
-  const feat = [[P.classroom,'Academics','Small classes and strong basics in every subject.'],[P.chariot,'Vedic studies','The Bhagavad Gita, Sanskrit and shlokas, every day.'],[P.dance,'Culture & bhakti','Kirtan, dance and festivals that bring the stories alive.'],[P.yoga,'Yoga & wellbeing','Daily yoga, meditation and play for body and mind.']];
+  const chips = [['#FFF4CC','#7A5000'],['#FDE2EC','#A0124B'],['#DDEBFB','#0D47A1'],['#DFF3E4','#1B6B33']];
   return `<div class="t4">
   <header><div class="wrap">
     <a class="brand" href="#"><span class="mark">${mark(leaf)}</span><span><b>${NAME}</b><small>${SUB}</small>${rl()}</span></a>
@@ -554,9 +555,9 @@ function t4(){
   <section class="hero"><div class="wrap">
     <div>
       <div class="sa">असतो मा सद्गमय · Lead us from untruth to truth</div>
-      <h1>Rooted in dharma, <em>growing</em> in excellence</h1>
-      <p class="lead">A school in Nadergul, Hyderabad, where a modern academic curriculum and the teachings of Sri Krishna shape confident, kind and capable children.</p>
-      <div class="acts"><a class="btn green" href="#about">Discover the school</a><a class="btn" href="#enquire">Book a visit</a></div>
+      <h1>Bright futures, <em>grounded</em> in values.</h1>
+      <p class="lead">${NAME} in Nadergul, Hyderabad, brings together a complete academic curriculum and the timeless wisdom of the Vedas.</p>
+      <div class="acts"><a class="btn green" href="#about">Explore the school</a><a class="btn" href="#enquire">Book a visit</a></div>
     </div>
     <!--HERO--><div>
       <div class="stage" data-carousel data-mode="fade" id="t4stage" aria-label="Highlights">
@@ -565,28 +566,28 @@ function t4(){
       <div class="thumbs">${SLIDE_SET.map((s,i) => `<button data-goto="${i}" data-for="t4stage" aria-label="Show ${s.short}">${img(s.img, '', 200)}</button>`).join('')}</div>
     </div><!--/HERO-->
   </div></section>
+  <div class="wrap"><div class="chips">${PILLARS.map((p,i) => `<div style="background:${chips[i][0]}"><span class="pic" style="color:${chips[i][1]}">${PIC[p.ic]}</span><b style="color:${chips[i][1]}">${p.t}</b>${p.d}</div>`).join('')}</div></div>
   <section id="about" class="sec"><div class="wrap">
-    <div class="intro"><span class="eyebrow">About Us</span><h2>Where learning and devotion grow side by side</h2>${ABOUT.map(p => `<p>${p}</p>`).join('')}</div>
+    <div class="intro"><span class="kicker">About Us</span><h2>Excellence with a soul</h2>${ABOUT.map(p => `<p>${p}</p>`).join('')}</div>
     ${campus('', 'margin:48px auto 0;max-width:900px')}
-    <div class="feat">${feat.map((f,i) => `<div><div class="t"><span class="pic" style="color:#2F6B3A;background:#EEF5EC">${PIC[featIc[i]]}</span><b>${f[1]}</b><span>${f[2]}</span></div></div>`).join('')}</div>
   </div></section>
-  <section id="mission" class="sec mv"><div class="wrap grid">
-    <div><span class="mvic" style="color:#F7C95C">${PIC.mission}</span><span class="lab">Our Mission</span><p>${MISSION}</p></div>
-    <div><span class="mvic" style="color:#F7C95C">${PIC.vision}</span><span class="lab">Our Vision</span><p>${VISION}</p></div>
+  <section id="mission" class="mvsec"><div class="wrap mv">
+    <div><span class="ic">${PIC.mission}</span><span class="lab">Our Mission</span><h3>Nurture every child</h3><p>${MISSION}</p></div>
+    <div><span class="ic">${PIC.vision}</span><span class="lab">Our Vision</span><h3>Excel, rooted in dharma</h3><p>${VISION}</p></div>
   </div></section>
   <section id="gallery" class="sec" style="padding-bottom:80px">
-    <div class="wrap galhead"><div><span class="eyebrow">Gallery</span><h2 style="font-size:46px;margin:10px 0 0">Seasons at ${NAME}</h2></div>
+    <div class="wrap galhead"><div><span class="kicker">Gallery</span><h2 style="font-size:46px;margin:6px 0 0">Seasons at ${NAME}</h2></div>
       <div class="ctr"><button class="arrow" data-scroll="-1" aria-label="Scroll gallery left">${chevL}</button><button class="arrow" data-scroll="1" aria-label="Scroll gallery right">${chevR}</button></div></div>
     <div class="strip" id="t4strip">${GALLERY.map((g, gi) => `<figure data-gi="${gi}"><div class="ph">${media(g, 700)}</div>${capt(g)}</figure>`).join('')}</div>
   </section>
   ${findUs()}
   <!--/MAIN-->
   <footer id="contact"><div class="wrap">
+    <div class="band"><div><b>Admissions open for ${CONTACT.year}</b><span>Come and see our campus in Nadergul, Hyderabad.</span></div><a class="btn green" href="#enquire">Book a campus visit</a></div>
     <div class="grid">
       <div>${footBrand('#1A0FA8')}<span class="follow" style="color:#2F6B3A">Follow us</span><div style="color:#2F6B3A">${social()}</div></div>
       <div><strong>Address</strong>${addressLine()}</div>
       <div><strong>Contact us</strong>${contactLines()}</div>
-      <div><strong>Admissions ${CONTACT.year}</strong><a class="btn green" style="margin-top:8px" href="#enquire">Enquire now</a></div>
     </div>
     <div class="legal">© ${year} ${NAME}. All rights reserved.</div>
   </div></footer>
@@ -817,7 +818,6 @@ function setTheme(id){
   document.getElementById('site').innerHTML = html;
   document.querySelectorAll('#opts button').forEach(b => b.setAttribute('aria-pressed', b.dataset.id === t.id));
   document.title = `${NAME} | ${view === 'staff' ? 'Our Staff' : view === 'principal' ? 'Message from the Principal' : view === 'album' ? (ALBUMS[currentAlbum]?.title || 'Gallery').replace(/&amp;/g, '&') : view === 'albums' ? 'Gallery' : 'Nadergul, Hyderabad'}`;
-  try { localStorage.setItem('pj-theme', t.id); } catch(e) {}
   document.getElementById('enqPanel').className = 'panel ' + t.fn.name;
   const hdr = document.querySelector('#site header');
   if (hdr) {
@@ -832,9 +832,7 @@ function setTheme(id){
   wire();
 }
 
-document.getElementById('opts').innerHTML = THEMES.map((t,k) =>
-  `<button data-id="${t.id}" aria-pressed="false">${t.name}</button>`).join('');
-document.querySelectorAll('#opts button').forEach(b => b.addEventListener('click', () => { setTheme(b.dataset.id); window.scrollTo({ top:0 }); }));
+// One design only (Theme 4): the theme switcher is gone.
 
 /* ---------- In-page navigation (works without URL hashes) ---------- */
 document.addEventListener('click', (e) => {
@@ -915,6 +913,4 @@ enqForm.addEventListener('submit', async (e) => {
   }
 });
 
-let start = 'saffron';
-try { start = localStorage.getItem('pj-theme') || start; } catch(e) {}
-setTheme(start);
+setTheme('tulsi');
